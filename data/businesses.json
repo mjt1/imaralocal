@@ -1,0 +1,140 @@
+[
+  {
+    "id": "mama-njeri-butchery",
+    "name": "Mama Njeri Butchery",
+    "category": "Food & Groceries",
+    "description": "Fresh nyama daily. Beef, goat & chicken cut to order.",
+    "whatsapp": "254712000001",
+    "emoji": "🥩",
+    "hours": [
+      null,
+      { "open": "07:00", "close": "20:00" },
+      { "open": "07:00", "close": "20:00" },
+      { "open": "07:00", "close": "20:00" },
+      { "open": "07:00", "close": "20:00" },
+      { "open": "07:00", "close": "21:00" },
+      { "open": "08:00", "close": "21:00" }
+    ],
+    "products": [
+      { "id": "beef", "name": "Beef", "price": 620, "unit": "per kg" },
+      { "id": "goat", "name": "Goat meat", "price": 750, "unit": "per kg" },
+      { "id": "chicken", "name": "Whole chicken", "price": 550, "unit": "each" },
+      { "id": "mince", "name": "Minced beef", "price": 680, "unit": "per kg" }
+    ]
+  },
+  {
+    "id": "green-corner-grocers",
+    "name": "Green Corner Grocers",
+    "category": "Food & Groceries",
+    "description": "Fruits, vegetables & household basics at fair prices.",
+    "whatsapp": "254712000002",
+    "emoji": "🥬",
+    "hours": [
+      { "open": "08:00", "close": "18:00" },
+      { "open": "06:30", "close": "20:00" },
+      { "open": "06:30", "close": "20:00" },
+      { "open": "06:30", "close": "20:00" },
+      { "open": "06:30", "close": "20:00" },
+      { "open": "06:30", "close": "20:00" },
+      { "open": "07:00", "close": "19:00" }
+    ],
+    "products": [
+      { "id": "tomatoes", "name": "Tomatoes", "price": 120, "unit": "per kg" },
+      { "id": "onions", "name": "Onions", "price": 90, "unit": "per kg" },
+      { "id": "sukuma", "name": "Sukuma wiki", "price": 30, "unit": "bunch" },
+      { "id": "bananas", "name": "Bananas", "price": 150, "unit": "dozen" },
+      { "id": "eggs", "name": "Eggs", "price": 420, "unit": "tray of 30" }
+    ]
+  },
+  {
+    "id": "jengo-hardware",
+    "name": "Jengo Hardware",
+    "category": "Household Essentials",
+    "description": "Cement, tools, plumbing & electrical supplies.",
+    "whatsapp": "254712000003",
+    "emoji": "🔧",
+    "hours": [
+      null,
+      { "open": "08:00", "close": "17:30" },
+      { "open": "08:00", "close": "17:30" },
+      { "open": "08:00", "close": "17:30" },
+      { "open": "08:00", "close": "17:30" },
+      { "open": "08:00", "close": "17:30" },
+      { "open": "09:00", "close": "14:00" }
+    ],
+    "products": [
+      { "id": "cement", "name": "Cement", "price": 780, "unit": "50kg bag" },
+      { "id": "nails", "name": "Nails", "price": 200, "unit": "per kg" },
+      { "id": "bulb", "name": "LED bulb", "price": 250, "unit": "each" },
+      { "id": "pipe", "name": "PVC pipe", "price": 450, "unit": "3m" }
+    ]
+  },
+  {
+    "id": "safi-water-vendors",
+    "name": "Safi Water Vendors",
+    "category": "Household Essentials",
+    "description": "Clean drinking water delivered to your door.",
+    "whatsapp": "254712000004",
+    "emoji": "💧",
+    "hours": [
+      { "open": "07:00", "close": "19:00" },
+      { "open": "06:00", "close": "20:00" },
+      { "open": "06:00", "close": "20:00" },
+      { "open": "06:00", "close": "20:00" },
+      { "open": "06:00", "close": "20:00" },
+      { "open": "06:00", "close": "20:00" },
+      { "open": "07:00", "close": "19:00" }
+    ],
+    "products": [
+      { "id": "20l-refill", "name": "20L refill", "price": 50, "unit": "bottle" },
+      { "id": "20l-new", "name": "20L with new bottle", "price": 350, "unit": "bottle" },
+      { "id": "5l", "name": "5L bottle", "price": 120, "unit": "each" },
+      { "id": "delivery", "name": "Home delivery", "price": 30, "unit": "per trip" }
+    ]
+  },
+  {
+    "id": "afya-chemist",
+    "name": "Afya Chemist",
+    "category": "Health",
+    "description": "Pharmacy, first aid & wellness essentials.",
+    "whatsapp": "254712000005",
+    "emoji": "💊",
+    "hours": [
+      { "open": "09:00", "close": "18:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "09:00", "close": "20:00" }
+    ],
+    "products": [
+      { "id": "paracetamol", "name": "Paracetamol", "price": 50, "unit": "pack" },
+      { "id": "plasters", "name": "Plasters", "price": 120, "unit": "box" },
+      { "id": "sanitizer", "name": "Hand sanitizer", "price": 200, "unit": "250ml" },
+      { "id": "mask", "name": "Face masks", "price": 150, "unit": "pack of 10" }
+    ]
+  },
+  {
+    "id": "brightspark-electricals",
+    "name": "BrightSpark Electricals",
+    "category": "Services",
+    "description": "Licensed electrician. Wiring, repairs & installations.",
+    "whatsapp": "254712000006",
+    "emoji": "⚡",
+    "hours": [
+      null,
+      { "open": "08:00", "close": "18:00" },
+      { "open": "08:00", "close": "18:00" },
+      { "open": "08:00", "close": "18:00" },
+      { "open": "08:00", "close": "18:00" },
+      { "open": "08:00", "close": "18:00" },
+      { "open": "09:00", "close": "15:00" }
+    ],
+    "products": [
+      { "id": "callout", "name": "Call-out & diagnosis", "price": 500, "unit": "visit" },
+      { "id": "socket", "name": "Socket install", "price": 800, "unit": "point" },
+      { "id": "rewire", "name": "Room rewiring", "price": 3500, "unit": "room" }
+    ]
+  }
+]
