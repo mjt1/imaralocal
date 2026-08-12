@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Beef cut">
+  <rect width="96" height="96" rx="12" fill="#fff1f2"/>
+  <path d="M24 44c0-12 12-20 26-20s24 8 24 18c0 14-12 22-26 22-8 0-14-3-14-9 0-4 3-6 3-9s-13-3-13-2Z" fill="#fca5a5"/>
+  <path d="M50 26c12 0 24 8 24 18 0 14-12 22-26 22" fill="none" stroke="#fecdd3" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="52" cy="46" r="5" fill="#f43f5e"/>
+  <circle cx="44" cy="56" r="3" fill="#f43f5e"/>
+</svg>

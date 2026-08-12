@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, notFound } from "next/navigation";
+import { useParams } from "next/navigation";
 import Header from "@/components/Header";
 import CategoryBadge from "@/components/CategoryBadge";
+import MerchantBadge from "@/components/MerchantBadge";
 import OpenStatus from "@/components/OpenStatus";
 import OrderBuilder from "@/components/OrderBuilder";
-import { contactLink } from "@/lib/whatsapp";
+import ShopAvatar from "@/components/ShopAvatar";
 import { weeklySchedule } from "@/lib/hours";
 import { getBusiness } from "@/lib/store";
 import type { Business } from "@/lib/types";
@@ -52,22 +53,29 @@ export default function BusinessProfilePage() {
     <main className="pb-6">
       <Header subtle />
 
-      {/* ---- Business hero ---- */}
-      <section className="px-4 pt-4">
+      <div className="mx-auto max-w-2xl">
+        {/* ---- Business hero ---- */}
+        <section className="px-4 pt-4">
         <div className="flex items-start gap-3">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-3xl">
-            {business.emoji}
-          </div>
+          <ShopAvatar business={business} size="lg" />
           <div className="min-w-0 flex-1">
             <h1 className="text-lg font-bold text-slate-900">{business.name}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-2">
               <CategoryBadge category={business.category} />
+              <MerchantBadge type={business.merchantType} />
               <OpenStatus hours={business.hours} />
             </div>
           </div>
         </div>
 
         <p className="mt-3 text-sm text-slate-600">{business.description}</p>
+
+        {/* Delivery mode — sets expectations before ordering. */}
+        <p className="mt-2 text-xs font-medium text-slate-500">
+          {business.hasOwnDelivery
+            ? "🚚 Runs their own delivery"
+            : "🛵 Delivered by an Imara boda rider"}
+        </p>
 
         {/* Collapsible full weekly hours */}
         <button
@@ -98,18 +106,7 @@ export default function BusinessProfilePage() {
       <section className="px-4">
         <OrderBuilder business={business} />
       </section>
-
-      {/* Quick plain contact, no order attached */}
-      <section className="mt-4 px-4">
-        <a
-          href={contactLink(business)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block text-center text-sm text-slate-500 underline"
-        >
-          Just have a question? Message the shop directly
-        </a>
-      </section>
+      </div>
     </main>
   );
 }

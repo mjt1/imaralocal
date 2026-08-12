@@ -1,0 +1,242 @@
+// Imara Local Street — Prisma schema for Neon Postgres
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// -------------------------------- Auth.js tables --------------------------------
+// NextAuth / Auth.js adapter schema for session management
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// -------------------------------- Users & Auth --------------------------------
+
+enum UserRole {
+  CUSTOMER
+  VENDOR
+  RIDER
+  ADMIN
+}
+
+model User {
+  id        String    @id @default(cuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  // Identity (at least one required)
+  phone     String?   @unique
+  email     String?   @unique
+  name      String?
+
+  // Hashed password (bcryptjs)
+  passwordHash String
+
+  // Role determines access to /admin, /rider, etc.
+  role      UserRole  @default(CUSTOMER)
+
+  // OTP verification — checkout is gated on phoneVerifiedAt != null
+  phoneVerifiedAt DateTime?
+  emailVerifiedAt DateTime?
+
+  // Auth.js relations
+  accounts  Account[]
+  sessions  Session[]
+
+  // Orders placed by this user
+  orders    Order[]
+}
+
+// -------------------------------- OTP challenges --------------------------------
+
+model OtpChallenge {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  // Phone or email the code was sent to
+  identifier String
+
+  // Hashed 6-digit code (bcryptjs)
+  codeHash  String
+
+  // Expiry (5 minutes from creation)
+  expiresAt DateTime
+
+  // Attempt throttle
+  attempts  Int      @default(0)
+
+  // Once verified, mark completed to prevent reuse
+  verifiedAt DateTime?
+
+  @@index([identifier, expiresAt])
+}
+
+// -------------------------------- Business & Products --------------------------------
+
+model Business {
+  id          String   @id
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  name        String
+  category    String
+  description String   @db.Text
+  whatsapp    String
+  emoji       String
+  imageUrl    String?
+
+  // Delivery flag
+  hasOwnDelivery Boolean @default(false)
+
+  // Merchant type: "shop" or "micro"
+  merchantType String @default("shop")
+
+  // Operating hours as JSON (OperatingHours type from lib/types.ts)
+  // Array of 7 entries (Sun-Sat), each null or {open, close}
+  hours       Json
+
+  // Products under this business
+  products    Product[]
+
+  @@index([category])
+}
+
+model Product {
+  id         String   @id
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  name       String
+  price      Int
+  unit       String?
+  imageUrl   String?
+
+  // Live inventory constraint
+  stock      Int      @default(999)
+
+  // Order items referencing this product
+  orderItems OrderItem[]
+
+  @@index([businessId])
+}
+
+// -------------------------------- Orders --------------------------------
+
+enum PaymentStatus {
+  PENDING_VERIFICATION
+  VERIFIED
+  REJECTED
+}
+
+enum OrderStatus {
+  PROCESSING
+  CONFIRMED
+  READY
+  FULFILLED
+}
+
+model Order {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Human-friendly ref (e.g. "IMR-4F9K2A")
+  ref       String   @unique
+
+  // Customer who placed the order
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // M-Pesa confirmation code
+  mpesaCode String
+
+  // Payment verification status (manual for Pochi, auto for Daraja later)
+  paymentStatus PaymentStatus @default(PENDING_VERIFICATION)
+
+  // Order lifecycle
+  status    OrderStatus @default(PROCESSING)
+
+  // Grand total charged (items + delivery + platform fee)
+  total     Int
+
+  // Customer details (JSON: {customerName, phone?, address, note?})
+  details   Json
+
+  // Vendor IDs this order spans (JSON array of strings)
+  vendorIds Json
+
+  // Customer rating & feedback (once fulfilled)
+  rating    Int?
+  feedback  String?  @db.Text
+  ratedAt   DateTime?
+
+  // Line items
+  items     OrderItem[]
+
+  @@index([userId, createdAt])
+  @@index([paymentStatus, status])
+}
+
+model OrderItem {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  // Product snapshot at order time (businessId + product data as JSON)
+  // Shape: {businessId, product: {id, name, price, unit?, imageUrl?}, quantity}
+  snapshot  Json
+
+  // Live product reference (nullable in case product is deleted later)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  // Quantity ordered
+  quantity  Int
+
+  @@index([orderId])
+}

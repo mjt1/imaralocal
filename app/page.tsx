@@ -36,12 +36,14 @@ export default function HomePage() {
     <main className="pb-10">
       <Header />
 
-      <div className="sticky top-[76px] z-[5] bg-slate-50/95 px-4 pt-3 backdrop-blur">
-        <SearchBar value={query} onChange={setQuery} />
-        <CategoryBar active={filter} onChange={setFilter} />
+      <div className="sticky top-0 z-[5] border-b border-slate-100 bg-slate-50/95 backdrop-blur">
+        <div className="mx-auto max-w-6xl px-4 pt-3">
+          <SearchBar value={query} onChange={setQuery} />
+          <CategoryBar active={filter} onChange={setFilter} />
+        </div>
       </div>
 
-      <section className="space-y-3 px-4">
+      <section className="mx-auto max-w-6xl px-4 pt-4">
         {/* Loading state before localStorage hydrates. */}
         {businesses === null && (
           <p className="py-16 text-center text-sm text-slate-400">Loading…</p>
@@ -59,13 +61,15 @@ export default function HomePage() {
           </div>
         )}
 
-        {results.map((b) => (
-          <BusinessCard key={b.id} business={b} />
-        ))}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {results.map((b) => (
+            <BusinessCard key={b.id} business={b} />
+          ))}
+        </div>
       </section>
 
       {businesses !== null && results.length > 0 && (
-        <p className="mt-6 px-4 text-center text-xs text-slate-400">
+        <p className="mx-auto mt-6 max-w-6xl px-4 text-center text-xs text-slate-400">
           {results.length} {results.length === 1 ? "business" : "businesses"} ·
           Tap a card to see the menu
         </p>

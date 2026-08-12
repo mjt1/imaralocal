@@ -6,6 +6,8 @@
     "description": "Fresh nyama daily. Beef, goat & chicken cut to order.",
     "whatsapp": "254712000001",
     "emoji": "🥩",
+    "imageUrl": "/img/shop-butchery.svg",
+    "hasOwnDelivery": false,
     "hours": [
       null,
       { "open": "07:00", "close": "20:00" },
@@ -16,7 +18,7 @@
       { "open": "08:00", "close": "21:00" }
     ],
     "products": [
-      { "id": "beef", "name": "Beef", "price": 620, "unit": "per kg" },
+      { "id": "beef", "name": "Beef", "price": 620, "unit": "per kg", "imageUrl": "/img/product-beef.svg" },
       { "id": "goat", "name": "Goat meat", "price": 750, "unit": "per kg" },
       { "id": "chicken", "name": "Whole chicken", "price": 550, "unit": "each" },
       { "id": "mince", "name": "Minced beef", "price": 680, "unit": "per kg" }
@@ -29,6 +31,8 @@
     "description": "Fruits, vegetables & household basics at fair prices.",
     "whatsapp": "254712000002",
     "emoji": "🥬",
+    "imageUrl": "/img/shop-grocers.svg",
+    "hasOwnDelivery": false,
     "hours": [
       { "open": "08:00", "close": "18:00" },
       { "open": "06:30", "close": "20:00" },
@@ -39,11 +43,62 @@
       { "open": "07:00", "close": "19:00" }
     ],
     "products": [
-      { "id": "tomatoes", "name": "Tomatoes", "price": 120, "unit": "per kg" },
+      { "id": "tomatoes", "name": "Tomatoes", "price": 120, "unit": "per kg", "imageUrl": "/img/product-tomatoes.svg" },
       { "id": "onions", "name": "Onions", "price": 90, "unit": "per kg" },
       { "id": "sukuma", "name": "Sukuma wiki", "price": 30, "unit": "bunch" },
       { "id": "bananas", "name": "Bananas", "price": 150, "unit": "dozen" },
       { "id": "eggs", "name": "Eggs", "price": 420, "unit": "tray of 30" }
+    ]
+  },
+  {
+    "id": "mama-mboga-wanjiku",
+    "name": "Mama Mboga Wanjiku",
+    "category": "Food & Groceries",
+    "description": "Your friendly corner vegetable stall. Fresh greens picked this morning.",
+    "whatsapp": "254712000007",
+    "emoji": "🍅",
+    "hasOwnDelivery": false,
+    "merchantType": "micro",
+    "hours": [
+      { "open": "07:00", "close": "19:00" },
+      { "open": "06:00", "close": "20:00" },
+      { "open": "06:00", "close": "20:00" },
+      { "open": "06:00", "close": "20:00" },
+      { "open": "06:00", "close": "20:00" },
+      { "open": "06:00", "close": "20:00" },
+      { "open": "06:00", "close": "18:00" }
+    ],
+    "products": [
+      { "id": "sukuma", "name": "Sukuma wiki", "price": 20, "unit": "bunch" },
+      { "id": "spinach", "name": "Spinach", "price": 30, "unit": "bunch" },
+      { "id": "tomatoes", "name": "Tomatoes", "price": 100, "unit": "per kg" },
+      { "id": "dhania", "name": "Dhania (coriander)", "price": 10, "unit": "bunch" },
+      { "id": "managu", "name": "Managu", "price": 40, "unit": "bunch" }
+    ]
+  },
+  {
+    "id": "mama-fua-grace",
+    "name": "Mama Fua Grace",
+    "category": "Services",
+    "description": "Trusted laundry & house-help by the load. I come to you — same-day wash & fold.",
+    "whatsapp": "254712000008",
+    "emoji": "🧺",
+    "hasOwnDelivery": true,
+    "merchantType": "micro",
+    "hours": [
+      null,
+      { "open": "08:00", "close": "17:00" },
+      { "open": "08:00", "close": "17:00" },
+      { "open": "08:00", "close": "17:00" },
+      { "open": "08:00", "close": "17:00" },
+      { "open": "08:00", "close": "17:00" },
+      { "open": "09:00", "close": "13:00" }
+    ],
+    "products": [
+      { "id": "wash-basket", "name": "Wash & fold", "price": 400, "unit": "basket" },
+      { "id": "ironing", "name": "Ironing", "price": 300, "unit": "basket" },
+      { "id": "duvet", "name": "Duvet / heavy items", "price": 250, "unit": "each" },
+      { "id": "house-clean", "name": "House cleaning", "price": 800, "unit": "visit" }
     ]
   },
   {
@@ -53,6 +108,7 @@
     "description": "Cement, tools, plumbing & electrical supplies.",
     "whatsapp": "254712000003",
     "emoji": "🔧",
+    "hasOwnDelivery": false,
     "hours": [
       null,
       { "open": "08:00", "close": "17:30" },
@@ -76,6 +132,7 @@
     "description": "Clean drinking water delivered to your door.",
     "whatsapp": "254712000004",
     "emoji": "💧",
+    "hasOwnDelivery": true,
     "hours": [
       { "open": "07:00", "close": "19:00" },
       { "open": "06:00", "close": "20:00" },
@@ -99,6 +156,7 @@
     "description": "Pharmacy, first aid & wellness essentials.",
     "whatsapp": "254712000005",
     "emoji": "💊",
+    "hasOwnDelivery": false,
     "hours": [
       { "open": "09:00", "close": "18:00" },
       { "open": "08:00", "close": "21:00" },
@@ -122,6 +180,7 @@
     "description": "Licensed electrician. Wiring, repairs & installations.",
     "whatsapp": "254712000006",
     "emoji": "⚡",
+    "hasOwnDelivery": true,
     "hours": [
       null,
       { "open": "08:00", "close": "18:00" },
@@ -135,6 +194,106 @@
       { "id": "callout", "name": "Call-out & diagnosis", "price": 500, "unit": "visit" },
       { "id": "socket", "name": "Socket install", "price": 800, "unit": "point" },
       { "id": "rewire", "name": "Room rewiring", "price": 3500, "unit": "room" }
+    ]
+  },
+  {
+    "id": "nyama-choma-villa",
+    "name": "Nyama Choma Villa",
+    "category": "Restaurants",
+    "description": "Sizzling nyama choma, pilau & fresh kachumbari. Eat in or delivered hot.",
+    "whatsapp": "254712000009",
+    "emoji": "🍖",
+    "hasOwnDelivery": false,
+    "hours": [
+      { "open": "11:00", "close": "22:00" },
+      { "open": "11:00", "close": "22:00" },
+      { "open": "11:00", "close": "22:00" },
+      { "open": "11:00", "close": "22:00" },
+      { "open": "11:00", "close": "23:00" },
+      { "open": "11:00", "close": "23:30" },
+      { "open": "12:00", "close": "22:00" }
+    ],
+    "products": [
+      { "id": "nyama-half", "name": "Nyama choma", "price": 400, "unit": "1/2 kg" },
+      { "id": "pilau", "name": "Beef pilau", "price": 300, "unit": "plate" },
+      { "id": "ugali-greens", "name": "Ugali & greens", "price": 150, "unit": "plate" },
+      { "id": "soda", "name": "Soda", "price": 60, "unit": "300ml" },
+      { "id": "chapati", "name": "Chapati", "price": 30, "unit": "each" }
+    ]
+  },
+  {
+    "id": "sokoni-fashion-house",
+    "name": "Sokoni Fashion House",
+    "category": "Fashion & Clothing",
+    "description": "Trendy ready-to-wear, ankara & mitumba finds for the whole family.",
+    "whatsapp": "254712000010",
+    "emoji": "👗",
+    "hasOwnDelivery": false,
+    "hours": [
+      null,
+      { "open": "09:00", "close": "19:00" },
+      { "open": "09:00", "close": "19:00" },
+      { "open": "09:00", "close": "19:00" },
+      { "open": "09:00", "close": "19:00" },
+      { "open": "09:00", "close": "20:00" },
+      { "open": "10:00", "close": "18:00" }
+    ],
+    "products": [
+      { "id": "ankara-dress", "name": "Ankara dress", "price": 1800, "unit": "each" },
+      { "id": "mens-shirt", "name": "Men's shirt", "price": 900, "unit": "each" },
+      { "id": "jeans", "name": "Jeans", "price": 1200, "unit": "pair" },
+      { "id": "kids-set", "name": "Kids outfit", "price": 700, "unit": "set" },
+      { "id": "kitenge", "name": "Kitenge fabric", "price": 650, "unit": "6 yards" }
+    ]
+  },
+  {
+    "id": "glow-up-salon-spa",
+    "name": "Glow Up Salon & Spa",
+    "category": "Beauty & Salons",
+    "description": "Braids, weaves, manicures & massage. Book a chair or a home visit.",
+    "whatsapp": "254712000011",
+    "emoji": "💇🏾‍♀️",
+    "hasOwnDelivery": true,
+    "hours": [
+      { "open": "09:00", "close": "18:00" },
+      { "open": "08:00", "close": "20:00" },
+      { "open": "08:00", "close": "20:00" },
+      { "open": "08:00", "close": "20:00" },
+      { "open": "08:00", "close": "20:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "09:00", "close": "19:00" }
+    ],
+    "products": [
+      { "id": "braids", "name": "Braiding", "price": 1500, "unit": "style" },
+      { "id": "weave", "name": "Weave install", "price": 1200, "unit": "install" },
+      { "id": "mani-pedi", "name": "Mani + pedi", "price": 800, "unit": "session" },
+      { "id": "massage", "name": "Full-body massage", "price": 2000, "unit": "hour" },
+      { "id": "haircut", "name": "Haircut & wash", "price": 400, "unit": "each" }
+    ]
+  },
+  {
+    "id": "mediplus-chemist",
+    "name": "MediPlus Chemist",
+    "category": "Health",
+    "description": "Prescription refills, baby care & wellness. Ask our pharmacist anything.",
+    "whatsapp": "254712000012",
+    "emoji": "🩺",
+    "hasOwnDelivery": false,
+    "hours": [
+      { "open": "08:00", "close": "20:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "08:00", "close": "21:00" },
+      { "open": "09:00", "close": "19:00" }
+    ],
+    "products": [
+      { "id": "amoxil", "name": "Amoxicillin", "price": 250, "unit": "course" },
+      { "id": "vitamin-c", "name": "Vitamin C", "price": 180, "unit": "bottle" },
+      { "id": "baby-formula", "name": "Baby formula", "price": 850, "unit": "tin" },
+      { "id": "bp-check", "name": "Blood pressure check", "price": 100, "unit": "visit" },
+      { "id": "cough-syrup", "name": "Cough syrup", "price": 220, "unit": "bottle" }
     ]
   }
 ]

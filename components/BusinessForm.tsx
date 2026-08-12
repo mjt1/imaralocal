@@ -21,6 +21,7 @@ function emptyBusiness(): Business {
     description: "",
     whatsapp: "",
     emoji: "🏪",
+    imageUrl: "",
     hours: [
       null,
       { open: "08:00", close: "18:00" },
@@ -98,6 +99,7 @@ export default function BusinessForm({
         name: p.name.trim(),
         price: Number(p.price) || 0,
         unit: p.unit?.trim() || undefined,
+        imageUrl: p.imageUrl?.trim() || undefined,
       }));
 
     const finished: Business = {
@@ -106,6 +108,7 @@ export default function BusinessForm({
       description: draft.description.trim(),
       whatsapp: draft.whatsapp.replace(/[^0-9]/g, ""),
       emoji: draft.emoji.trim() || "🏪",
+      imageUrl: draft.imageUrl?.trim() || undefined,
       products,
       // Generate a stable id from the name only when creating.
       id: draft.id || makeId(draft.name),
@@ -150,6 +153,32 @@ export default function BusinessForm({
       </div>
 
       <div>
+        <label className={label}>
+          Shop logo / photo URL (optional — falls back to the emoji)
+        </label>
+        <div className="flex items-center gap-3">
+          <input
+            value={draft.imageUrl ?? ""}
+            onChange={(e) => update("imageUrl", e.target.value)}
+            className={field}
+            placeholder="https://… or /img/my-shop.jpg"
+          />
+          {draft.imageUrl?.trim() ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={draft.imageUrl}
+              alt="Shop preview"
+              className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 object-cover"
+            />
+          ) : (
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-xl">
+              {draft.emoji || "🏪"}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div>
         <label className={label}>Category</label>
         <select
           value={draft.category}
@@ -188,41 +217,107 @@ export default function BusinessForm({
         />
       </div>
 
+      {/* ----- Merchant type + delivery ----- */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div>
+          <label className={label}>Listing type</label>
+          <select
+            value={draft.merchantType ?? "shop"}
+            onChange={(e) =>
+              update("merchantType", e.target.value as Business["merchantType"])
+            }
+            className={field}
+          >
+            <option value="shop">Standard shop</option>
+            <option value="micro">Micro-merchant (free listing)</option>
+          </select>
+        </div>
+        <div>
+          <label className={label}>Delivery</label>
+          <button
+            type="button"
+            onClick={() => update("hasOwnDelivery", !draft.hasOwnDelivery)}
+            className={`flex w-full items-center justify-between rounded-lg border p-2.5 text-sm ${
+              draft.hasOwnDelivery
+                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                : "border-slate-200 bg-white text-slate-600"
+            }`}
+          >
+            <span>
+              {draft.hasOwnDelivery ? "🚚 Own delivery" : "🛵 Imara boda"}
+            </span>
+            <span
+              className={`inline-flex h-5 w-9 items-center rounded-full p-0.5 transition ${
+                draft.hasOwnDelivery ? "bg-emerald-500" : "bg-slate-300"
+              }`}
+            >
+              <span
+                className={`h-4 w-4 rounded-full bg-white transition ${
+                  draft.hasOwnDelivery ? "translate-x-4" : ""
+                }`}
+              />
+            </span>
+          </button>
+        </div>
+      </div>
+
       {/* ----- Products editor ----- */}
       <div>
         <label className={label}>Menu / products</label>
         <div className="space-y-2">
           {draft.products.map((p, i) => (
-            <div key={i} className="flex gap-2">
-              <input
-                value={p.name}
-                onChange={(e) => updateProduct(i, { name: e.target.value })}
-                className={`${field} flex-1`}
-                placeholder="Item"
-              />
-              <input
-                inputMode="numeric"
-                value={p.price || ""}
-                onChange={(e) =>
-                  updateProduct(i, { price: Number(e.target.value) || 0 })
-                }
-                className={`${field} w-20`}
-                placeholder="Price"
-              />
-              <input
-                value={p.unit || ""}
-                onChange={(e) => updateProduct(i, { unit: e.target.value })}
-                className={`${field} w-24`}
-                placeholder="Unit"
-              />
-              <button
-                type="button"
-                onClick={() => removeProduct(i)}
-                aria-label="Remove item"
-                className="shrink-0 rounded-lg border border-slate-200 px-2 text-slate-400 hover:text-rose-500"
-              >
-                ✕
-              </button>
+            <div key={i} className="space-y-1.5 rounded-lg border border-slate-100 p-2">
+              <div className="flex gap-2">
+                <input
+                  value={p.name}
+                  onChange={(e) => updateProduct(i, { name: e.target.value })}
+                  className={`${field} flex-1`}
+                  placeholder="Item"
+                />
+                <input
+                  inputMode="numeric"
+                  value={p.price || ""}
+                  onChange={(e) =>
+                    updateProduct(i, { price: Number(e.target.value) || 0 })
+                  }
+                  className={`${field} w-20`}
+                  placeholder="Price"
+                />
+                <input
+                  value={p.unit || ""}
+                  onChange={(e) => updateProduct(i, { unit: e.target.value })}
+                  className={`${field} w-24`}
+                  placeholder="Unit"
+                />
+                <button
+                  type="button"
+                  onClick={() => removeProduct(i)}
+                  aria-label="Remove item"
+                  className="shrink-0 rounded-lg border border-slate-200 px-2 text-slate-400 hover:text-rose-500"
+                >
+                  ✕
+                </button>
+              </div>
+              <div className="flex items-center gap-2">
+                {p.imageUrl?.trim() ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={p.imageUrl}
+                    alt=""
+                    className="h-8 w-8 shrink-0 rounded-md border border-slate-200 object-cover"
+                  />
+                ) : (
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-dashed border-slate-200 bg-slate-50 text-[10px] text-slate-300">
+                    IMG
+                  </span>
+                )}
+                <input
+                  value={p.imageUrl ?? ""}
+                  onChange={(e) => updateProduct(i, { imageUrl: e.target.value })}
+                  className={`${field} flex-1`}
+                  placeholder="Photo URL (optional)"
+                />
+              </div>
             </div>
           ))}
         </div>

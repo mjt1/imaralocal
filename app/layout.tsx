@@ -8,11 +8,10 @@ export const metadata: Metadata = {
     "A mobile-first directory of neighborhood businesses. Browse local shops and order directly via WhatsApp.",
 };
 
-// Mobile-first: lock the layout to the device width for a native app feel.
+// Mobile-first, but allow pinch-zoom for accessibility (no maximumScale lock).
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   themeColor: "#ea580c",
 };
 
@@ -23,11 +22,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen font-sans antialiased">
-        {/* App is centered and capped so it looks intentional on desktop too. */}
-        <div className="mx-auto max-w-md min-h-screen bg-slate-50 shadow-sm">
-          {children}
-        </div>
+      {/* Full-bleed shell: headers stretch edge-to-edge and each page centers
+          its own content to a comfortable max-width, so the app scales cleanly
+          from phone to desktop instead of a narrow phone column on a wide screen. */}
+      <body className="min-h-screen bg-slate-50 font-sans antialiased">
+        {children}
       </body>
     </html>
   );

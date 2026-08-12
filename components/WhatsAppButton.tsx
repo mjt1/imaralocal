@@ -25,7 +25,13 @@ export default function WhatsAppButton({
 
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClick}
+        className={classes}
+      >
         <WhatsAppIcon />
         {children}
       </a>

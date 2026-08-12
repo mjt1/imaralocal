@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Butchery">
+  <rect width="96" height="96" rx="16" fill="#7f1d1d"/>
+  <path d="M20 30h56v10a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12V30Z" fill="#fecaca"/>
+  <path d="M20 30c0-8 12-14 28-14s28 6 28 14" fill="none" stroke="#fecaca" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="40" cy="40" r="4" fill="#ef4444"/>
+  <circle cx="56" cy="44" r="3" fill="#ef4444"/>
+  <rect x="30" y="58" width="36" height="22" rx="4" fill="#fca5a5"/>
+  <rect x="30" y="58" width="36" height="7" rx="3.5" fill="#fee2e2"/>
+</svg>

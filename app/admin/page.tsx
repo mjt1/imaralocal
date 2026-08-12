@@ -4,6 +4,7 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import BusinessForm from "@/components/BusinessForm";
 import CategoryBadge from "@/components/CategoryBadge";
+import ShopAvatar from "@/components/ShopAvatar";
 import { ADMIN_PASSWORD } from "@/lib/config";
 import {
   useBusinesses,
@@ -97,7 +98,8 @@ export default function AdminPage() {
     <main className="pb-10">
       <Header subtle />
 
-      <div className="px-4 pt-4">
+      <div className="mx-auto max-w-2xl">
+        <div className="px-4 pt-4">
         <div className="flex items-center justify-between">
           <h1 className="text-lg font-bold text-slate-900">Manage directory</h1>
           {editing === null && (
@@ -137,7 +139,7 @@ export default function AdminPage() {
                 key={b.id}
                 className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3"
               >
-                <span className="text-2xl">{b.emoji}</span>
+                <ShopAvatar business={b} size="sm" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium text-slate-900">{b.name}</p>
                   <div className="mt-0.5">
@@ -170,6 +172,7 @@ export default function AdminPage() {
           </div>
         </>
       )}
+      </div>
     </main>
   );
 }

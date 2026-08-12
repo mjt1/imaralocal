@@ -1,10 +1,19 @@
 // Shared domain types for Imara-Local-Street.
 
+/** User role for authorization */
+export type UserRole = "CUSTOMER" | "VENDOR" | "RIDER" | "ADMIN";
+
+/** Payment verification status for Pochi manual-verify flow */
+export type PaymentStatus = "PENDING_VERIFICATION" | "VERIFIED" | "REJECTED";
+
 /** Fixed set of directory categories. `All` is a UI-only filter, never stored on a business. */
 export const CATEGORIES = [
   "Food & Groceries",
+  "Restaurants",
+  "Fashion & Clothing",
   "Household Essentials",
   "Health",
+  "Beauty & Salons",
   "Services",
 ] as const;
 
@@ -24,6 +33,11 @@ export interface Product {
   price: number;
   /** Optional unit label shown next to the price, e.g. "per kg", "20L". */
   unit?: string;
+  /**
+   * Optional photo of the goods (any URL — local `/img/...` or remote). When
+   * absent the UI shows a neutral placeholder, so this is always optional.
+   */
+  imageUrl?: string;
 }
 
 /** Weekly operating hours in 24h "HH:MM" format. A closed day is represented by `null`. */
@@ -44,6 +58,12 @@ export interface Business {
   whatsapp: string;
   /** Emoji or short glyph used as the card avatar. Keeps the MVP image-free and fast. */
   emoji: string;
+  /**
+   * Optional shop logo / storefront photo (any URL — local `/img/...` or
+   * remote). When absent the UI falls back to the emoji tile, so it's always
+   * optional and the directory works fully image-free.
+   */
+  imageUrl?: string;
   hours: OperatingHours;
   products: Product[];
 
